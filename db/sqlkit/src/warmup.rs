@@ -1,4 +1,4 @@
-//! Stage 01. This file does not compile, on purpose.
+//! Lab 01. This file does not compile, on purpose.
 //!
 //! Six errors, one occurrence each, and six separate edits — no fix here clears
 //! another. Fix them without deleting the work: each function still has to do the job
