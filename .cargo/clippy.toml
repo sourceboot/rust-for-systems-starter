@@ -59,8 +59,23 @@ disallowed-methods = [
   { path = "std::fs::DirBuilder::new", reason = "the library writes no files" },
   { path = "std::fs::File::create", reason = "the library writes no files" },
   { path = "std::fs::File::create_new", reason = "the library writes no files" },
-  { path = "std::fs::File::options", reason = "the library writes no files" },
-  { path = "std::fs::OpenOptions::new", reason = "the library writes no files" },
+  # The WRITE side of OpenOptions, not its constructors (2026-10-10, G790): a
+  # read-only `OpenOptions::new().read(true).open(p)` writes nothing, and denying
+  # `new` refused that honest spelling. What can make the handle writable is
+  # listed instead — the five std methods and the two platform extension traits
+  # (`mode`/`custom_flags` on unix, `access_mode` and its siblings on Windows).
+  { path = "std::fs::OpenOptions::write", reason = "the library writes no files" },
+  { path = "std::fs::OpenOptions::append", reason = "the library writes no files" },
+  { path = "std::fs::OpenOptions::truncate", reason = "the library writes no files" },
+  { path = "std::fs::OpenOptions::create", reason = "the library writes no files" },
+  { path = "std::fs::OpenOptions::create_new", reason = "the library writes no files" },
+  { path = "std::os::unix::fs::OpenOptionsExt::mode", reason = "the library writes no files", allow-invalid = true },
+  { path = "std::os::unix::fs::OpenOptionsExt::custom_flags", reason = "the library writes no files", allow-invalid = true },
+  { path = "std::os::windows::fs::OpenOptionsExt::access_mode", reason = "the library writes no files", allow-invalid = true },
+  { path = "std::os::windows::fs::OpenOptionsExt::share_mode", reason = "the library writes no files", allow-invalid = true },
+  { path = "std::os::windows::fs::OpenOptionsExt::custom_flags", reason = "the library writes no files", allow-invalid = true },
+  { path = "std::os::windows::fs::OpenOptionsExt::attributes", reason = "the library writes no files", allow-invalid = true },
+  { path = "std::os::windows::fs::OpenOptionsExt::security_qos_flags", reason = "the library writes no files", allow-invalid = true },
   { path = "std::os::unix::fs::symlink", reason = "the library writes no files", allow-invalid = true },
   { path = "std::os::windows::fs::symlink_file", reason = "the library writes no files", allow-invalid = true },
   { path = "std::os::windows::fs::symlink_dir", reason = "the library writes no files", allow-invalid = true },
