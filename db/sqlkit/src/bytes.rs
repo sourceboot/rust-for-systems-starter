@@ -1,6 +1,7 @@
 // Lab 02 — your readers go here, above the tests.
 
 #[cfg(test)]
+#[allow(unused_imports, dead_code)]
 mod tests {
     use super::*;
     use crate::warmup::{has_sqlite_magic, SQLITE_MAGIC};
