@@ -10,9 +10,9 @@ holding one library crate, `sqlkit`, with a module per topic — each shipped wi
 test module stubbed over `todo!()` (lab 01's is the exception),
 one of them deliberately broken. The lessons, the per-lab tests and the grading are
 deliberately **not** in here — they live on
-[sourceboot.com](https://sourceboot.com) and arrive through the `sboot` CLI, into a
-separate cache directory. A repo created from this template stays your code and
-nothing else, which is what makes it worth showing people.
+[sourceboot.com](https://sourceboot.com), and `sboot test` checks your work. A repo
+created from this template stays your code and nothing else, which is what makes
+it worth showing people.
 
 > This repo was renamed from `rust-core-starter`. GitHub redirects renamed repos, so a
 > template link you already have keeps working.
