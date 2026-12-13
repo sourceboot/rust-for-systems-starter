@@ -99,6 +99,30 @@ particular is a property of the sqlite3 binary that wrote the file, not of the f
 |---|---|---|---|---|
 | `t` | 2 | 1 | 1 | 1 |
 
+## catalog.db
+
+| property | value |
+|---|---|
+| file size | 20480 bytes |
+| page size | 4096 |
+| page count (header) | 5 |
+| reserved space | 12 |
+| text encoding | 1 (UTF-8) |
+| page census | 3× table leaf, 2× index leaf |
+
+| page | type byte | kind | cells |
+|---|---|---|---|
+| 1 | `0x0d` | table leaf | 6 |
+| 2 | `0x0d` | table leaf | 2 |
+| 3 | `0x0a` | index leaf | 2 |
+| 4 | `0x0d` | table leaf | 2 |
+| 5 | `0x0a` | index leaf | 2 |
+
+| table | rootpage | rows | b-tree depth | leaf pages |
+|---|---|---|---|---|
+| `authors` | 2 | 2 | 1 | 1 |
+| `books` | 4 | 2 | 1 | 1 |
+
 ## types.db — the value in each row
 
 ```
@@ -126,6 +150,24 @@ users rowid 1 = NULL, 'ada', 9.5  [serial types: 0, 19, 7]
 users rowid 2 = NULL, 'grace', 8.25  [serial types: 0, 23, 7]
 users rowid 3 = NULL, 'linus', 7  [serial types: 0, 23, 1]
 ```
+
+## catalog.db — the catalog in each row
+
+Added 2026-12-12 by its own script, with the sqlite3 named above. Every kind of
+object a real catalog holds: an index SQLite made itself for a UNIQUE column (sql
+NULL), an index somebody typed (tbl_name is not name), a view and a trigger
+(rootpage 0), and a CREATE TABLE typed over several lines with runs of spaces and a tab.
+A workspace started before 2026-12-12 has no `catalog.db` in this folder; for lab 11's
+runs by hand, any `.db` of your own with an index and a view in it does the same.
+
+| rowid | type | name | tbl_name | rootpage | sql |
+|---|---|---|---|---|---|
+| 1 | table | `authors` | `authors` | 2 | text, 85 chars, 3 line breaks, 1 tabs |
+| 2 | index | `sqlite_autoindex_authors_1` | `authors` | 3 | NULL |
+| 3 | table | `books` | `books` | 4 | text, 70 chars, 0 line breaks, 0 tabs |
+| 4 | index | `books_by_author` | `books` | 5 | text, 45 chars, 0 line breaks, 0 tabs |
+| 5 | view | `titles` | `titles` | 0 | text, 45 chars, 0 line breaks, 0 tabs |
+| 6 | trigger | `books_stamp` | `books` | 0 | text, 68 chars, 0 line breaks, 0 tabs |
 
 ## non-databases
 
